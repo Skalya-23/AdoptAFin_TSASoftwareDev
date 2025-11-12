@@ -1,0 +1,125 @@
+body {
+    cursor: none; 
+}
+
+  .custom-cursor {
+    position: fixed;
+    width: 34px; /* Slightly larger, from 30px */
+    height: 34px;
+    border: 1px solid rgb(33, 193, 218); /* Changed to cyan */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    z-index: 9999;
+    opacity: 0.92; /* Slightly more visible, from 0.9 */
+    mix-blend-mode: normal;
+    background-color: transparent;
+    box-shadow: 0 0 18px rgba(30, 184, 208, 0.9), 0 0 28px rgba(30, 188, 212, 0.5); /* Changed to cyan glow */
+  }
+  
+  .custom-cursor::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 187, 211, 0.7); /* Changed to cyan */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 2s infinite ease-out;
+    opacity: 0.4;
+    background: transparent;
+  }
+  
+  .cursor-dot {
+    position: fixed;
+    width: 6px; /* Slightly larger, from 5px */
+    height: 6px;
+    background-color: #1cb7cf; /* Changed to cyan */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 9999;
+    opacity: 1;
+    box-shadow: 0 0 12px rgb(30, 187, 211), 0 0 18px rgba(29, 185, 209, 0.6); /* Changed to cyan glow */
+  }
+  
+  .cursor-dot::before {
+    content: '';
+    position: absolute;
+    width: 16px; /* Adjusted for new dot size, from 15px */
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 20%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: trail 1.5s infinite ease-out;
+    opacity: 0.3;
+  }
+  
+  .cursor-active {
+    width: 50px; /* Slightly larger, from 45px */
+    height: 50px;
+    border-color: rgb(31, 190, 214); /* Changed to cyan */
+    box-shadow: 0 0 22px rgb(30, 188, 212), 0 0 35px rgba(30, 187, 211, 0.7); /* Changed to cyan glow */
+    animation: pulse 1.5s infinite ease-in-out;
+  }
+  
+  .cursor-active::after {
+    border-color: rgba(34, 211, 238, 0.9); /* Changed to cyan */
+    animation: ripple 1.8s infinite ease-out;
+  }
+  
+  .cursor-dot-active {
+    transform: translate(-50%, -50%) scale(1.8);
+    background-color: #D4AF37;
+    box-shadow: 0 0 18px rgba(212, 175, 55, 1), 0 0 25px rgba(212, 175, 55, 0.8); /* Brighter glow */
+  }
+  
+  .cursor-dot-active::before {
+    width: 22px; /* Adjusted for new dot size, from 20px */
+    height: 22px;
+    opacity: 0.5;
+    animation: trail 1.2s infinite ease-out;
+  }
+  
+  
+  @keyframes ripple {
+    0% {
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0.4;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.2);
+      opacity: 0.6;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+  }
+  
+  @keyframes trail {
+    0% {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0.5;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .custom-cursor, .cursor-dot {
+      display: none;
+    }
+  }
